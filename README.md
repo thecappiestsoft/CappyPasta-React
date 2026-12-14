@@ -1,5 +1,7 @@
 # KapiPasta - React ⚛🦫
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiPasta – React na CappySoft.pl](https://cappysoft.pl/2026/11/29/kapipasta-react/)
+
 Aplikacja do nauki **Reacta i całego stosu MERN** z grywalizacją i kapibarą Kapi – pod egzamin zawodowy **INF.04** (i dalej). Wygląda jak IDE – do wyboru **Visual Studio** albo **Visual Studio Code** – ma **15 działów, 50 lekcji i 600 zadań** (PL + EN). Kod uczniów uruchamia się naprawdę, w przeglądarce, przez własny silnik **KapiReact**: Node.js, React 19, Express, MongoDB/Mongoose, Next.js (App Router), TypeScript i Sanity CMS.
 
 Siostrzane aplikacje: **KapiPasta - C#** i **KapiPasta - Python** (ta sama kapibara, ten sam system XP, odznak, ocen i panelu nauczyciela).
