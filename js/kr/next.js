@@ -1,4 +1,4 @@
-/* ===== KapiReact: Next.js (App Router) + Sanity CMS =====
+/* ===== CappyReact: Next.js (App Router) + Sanity CMS =====
    app/layout.jsx, app/page.jsx, app/blog/[slug]/page.jsx, app/api/x/route.js, middleware.js, 'use client',
    next/link, next/navigation, next/headers, next/server, next/image; @sanity/client / next-sanity with a GROQ subset. */
 (function (G) {
@@ -214,7 +214,7 @@
       const api = { get: n => { const c = jar.get(host).find(x => x.name === n); return c ? { name: n, value: c.value } : undefined; }, getAll: () => jar.get(host).map(c => ({ name: c.name, value: c.value })), has: n => jar.get(host).some(c => c.name === n), set: (n, v, o = {}) => { jar.set(host, KR.serializeCookie(n, v, o)); }, delete: n => { jar.set(host, `${n}=; Max-Age=0`); }, toString: () => jar.header(host) };
       return thenable(api, sess, 'cookies', nav().path);
     };
-    const headersApi = () => thenable({ get: k => (k.toLowerCase() === 'user-agent' ? 'KapiPasta Browser' : null), has: () => false }, sess, 'headers', nav().path);
+    const headersApi = () => thenable({ get: k => (k.toLowerCase() === 'user-agent' ? 'CappyPasta Browser' : null), has: () => false }, sess, 'headers', nav().path);
     class NextResponse extends KR.Response {
       static json(data, init = {}) { const r = KR.Response.json(data, init); Object.setPrototypeOf(r, NextResponse.prototype); r._cookies(); return r; }
       static next() { const r = new NextResponse('', { status: 200 }); r._next = true; return r; }

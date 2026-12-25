@@ -1,10 +1,10 @@
-# KapiPasta - React ⚛🦫
+# CappyPasta - React ⚛🦫
 
-🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiPasta – React na CappySoft.pl](https://cappysoft.pl/2026/11/29/kapipasta-react/)
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – React na CappySoft.pl](https://cappysoft.pl/2026/11/29/kapipasta-react/)
 
-Aplikacja do nauki **Reacta i całego stosu MERN** z grywalizacją i kapibarą Kapi – pod egzamin zawodowy **INF.04** (i dalej). Wygląda jak IDE – do wyboru **Visual Studio** albo **Visual Studio Code** – ma **15 działów, 50 lekcji i 600 zadań** (PL + EN). Kod uczniów uruchamia się naprawdę, w przeglądarce, przez własny silnik **KapiReact**: Node.js, React 19, Express, MongoDB/Mongoose, Next.js (App Router), TypeScript i Sanity CMS.
+Aplikacja do nauki **Reacta i całego stosu MERN** z grywalizacją i kapibarą Kapi – pod egzamin zawodowy **INF.04** (i dalej). Wygląda jak IDE – do wyboru **Visual Studio** albo **Visual Studio Code** – ma **15 działów, 50 lekcji i 600 zadań** (PL + EN). Kod uczniów uruchamia się naprawdę, w przeglądarce, przez własny silnik **CappyReact**: Node.js, React 19, Express, MongoDB/Mongoose, Next.js (App Router), TypeScript i Sanity CMS.
 
-Siostrzane aplikacje: **KapiPasta - C#** i **KapiPasta - Python** (ta sama kapibara, ten sam system XP, odznak, ocen i panelu nauczyciela).
+Siostrzane aplikacje: **CappyPasta - C#** i **CappyPasta - Python** (ta sama kapibara, ten sam system XP, odznak, ocen i panelu nauczyciela).
 
 To statyczna strona: bez serwera, bez bazy i bez kroku budowania w przeglądarce. Wystarczy GitHub Pages.
 
@@ -62,7 +62,7 @@ js/
   scenes.js                 ← kapibara Kapi i animowane sceny przykładów
   seal.js                   ← plombowanie odpowiedzi (skróty + zaciemnienie)
   data/course.js            ← WYGENEROWANY kurs (nie edytuj ręcznie)
-  kr/                       ← silnik KapiReact
+  kr/                       ← silnik CappyReact
     transpile.js            ← JSX → JS, usuwanie typów TS, import/export → require, ochrona przed pętlami
     inspect.js              ← console.log jak w Node (util.inspect, console.table…)
     dom.js                  ← mini-DOM (zdarzenia, selektory, formularze)
@@ -77,8 +77,8 @@ content/
   01_fp.js … 15_frameworks.js
 tools/
   build.js                  ← sprawdza CAŁY kurs (PL i EN) i zapisuje js/data/course.js
-  kr.js                     ← ładuje silnik KapiReact w Node
-  bundle.js                 ← wersja jednoplikowa: dist/kapipasta-react.html
+  kr.js                     ← ładuje silnik CappyReact w Node
+  bundle.js                 ← wersja jednoplikowa: dist/cappypasta-react.html
 .github/workflows/verify.yml← CI: sprawdzenie kursu przy każdym pushu
 ```
 
@@ -89,13 +89,13 @@ python3 -m http.server 8000      # albo: npx serve .
 # → http://localhost:8000
 ```
 
-Strona działa też po otwarciu `dist/kapipasta-react.html` bezpośrednio z dysku (wersja jednoplikowa).
+Strona działa też po otwarciu `dist/cappypasta-react.html` bezpośrednio z dysku (wersja jednoplikowa).
 
 ## Publikacja na GitHub Pages
 
-1. Wrzuć zawartość katalogu do repozytorium (np. `KapiPasta-React`).
+1. Wrzuć zawartość katalogu do repozytorium (np. `CappyPasta-React`).
 2. *Settings → Pages → Deploy from a branch → `main` / `(root)`*.
-3. Po minucie strona jest pod `https://<użytkownik>.github.io/KapiPasta-React/`.
+3. Po minucie strona jest pod `https://<użytkownik>.github.io/CappyPasta-React/`.
 
 ## Edycja treści (lekcje i zadania)
 
@@ -134,7 +134,7 @@ Wspólne opcje: `kind` (`node`, `react`, `api`, `full`, `next`, `ts`, `tsnode`),
 
 W skryptach `check` dostępne są: `ui`, `api`, `out()` (wyjście konsoli), `src` (cały kod ucznia), `files`, `db` (`db.find('users', {…})`, `db.count(…)`), `sess`, `wait(ms)`. Skrypt zwraca komunikat błędu (`'«PL|EN»'`) albo nic.
 
-## Silnik KapiReact – zakres
+## Silnik CappyReact – zakres
 
 - **JavaScript/TypeScript:** pełny JS przeglądarki; TypeScript – usuwanie typów + sprawdzanie najczęstszych błędów (TS2322, TS2345, TS2554, TS2741, TS2739, TS2353, TS2339, TS2551, „possibly null”, propsy JSX). Pliki `.ts` nie obsługują składni `<T,>` (użyj `function f<T>()`).
 - **Node.js:** `process`, `fs`/`fs/promises` (wirtualny dysk projektu), `path`, `events`, `util`, `os`, `crypto`, `url`, `http`; pętla zdarzeń z `nextTick`, mikrozadaniami, timerami i `setImmediate` (czas wirtualny – testy nie czekają naprawdę).
@@ -182,7 +182,7 @@ Pełna ochrona wymaga serwera (sprawdzanie przez API, podpisany postęp, konta) 
 ## Jeden plik
 
 ```bash
-node tools/build.js && node tools/bundle.js   # → dist/kapipasta-react.html
+node tools/build.js && node tools/bundle.js   # → dist/cappypasta-react.html
 ```
 
 ## Licencja

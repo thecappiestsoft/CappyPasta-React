@@ -1,4 +1,4 @@
-/* ===== KapiReact: a small TypeScript checker =====
+/* ===== CappyReact: a small TypeScript checker =====
    Not tsc – it checks the things a beginner meets first, with tsc-like messages:
    TS2322 (wrong type in a variable / return / prop), TS2345 (wrong argument), TS2554 (argument count),
    TS2741 / TS2739 (missing properties), TS2353 (unknown property in an object literal), TS2339 / TS2551 (unknown property). */

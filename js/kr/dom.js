@@ -1,4 +1,4 @@
-/* ===== KapiReact: mini DOM =====
+/* ===== CappyReact: mini DOM =====
    A small, predictable DOM used to CHECK tasks (the same in the browser and in tools/build.js).
    The live preview uses the real browser DOM; checks always use this one, so results never depend on the browser. */
 (function (G) {

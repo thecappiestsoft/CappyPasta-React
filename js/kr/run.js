@@ -1,4 +1,4 @@
-/* ===== KapiReact: runner =====
+/* ===== CappyReact: runner =====
    KR.session({ files, mode, test, ... }) runs a small project (Node script, Express server, React app, Next.js app)
    - modules: import/require between project files, built-in modules (react, express, mongoose, fs, …)
    - event loop: real timers in the live preview, VIRTUAL time in checks (setTimeout(…, 5000) takes no time)
@@ -109,7 +109,7 @@
     ports() { return [...this.servers.keys()]; }
     async request(input, init = {}, client = {}) {
       this.n = (this.n || 0) + 1;
-      if (this.n > 150) { if (!this.flood) { this.flood = true; const S = this.sess; if (S && S.console) S.console._err(S.o.lang === 'en' ? 'KapiPasta: over 150 network requests – probably an effect fetching in a loop (missing dependency array?). Further requests are paused.' : 'KapiPasta: ponad 150 żądań sieciowych – prawdopodobnie efekt pobiera dane w pętli (brak tablicy zależności?). Kolejne żądania wstrzymano.'); } return new Promise(() => { }); }
+      if (this.n > 150) { if (!this.flood) { this.flood = true; const S = this.sess; if (S && S.console) S.console._err(S.o.lang === 'en' ? 'CappyPasta: over 150 network requests – probably an effect fetching in a loop (missing dependency array?). Further requests are paused.' : 'CappyPasta: ponad 150 żądań sieciowych – prawdopodobnie efekt pobiera dane w pętli (brak tablicy zależności?). Kolejne żądania wstrzymano.'); } return new Promise(() => { }); }
       const req = input instanceof Request ? input : null;
       let url = req ? req.url : String(input && input.href ? input.href : input);
       const method = String(init.method || (req && req.method) || 'GET').toUpperCase();
@@ -367,7 +367,7 @@
         (u, init) => this.fetch(u, init, server), Response, Request, Headers,
         server ? thrower('localStorage') : this.storage('local'), server ? thrower('sessionStorage') : this.storage('session'),
         server ? thrower('alert') : (m => this.dialog('alert', m)), server ? thrower('confirm') : (m => this.dialog('confirm', m)), server ? thrower('prompt') : ((m, d) => this.dialog('prompt', m, d)),
-        server ? thrower('location') : this.location(), server ? thrower('history') : this.history(), server ? thrower('navigator') : { userAgent: 'KapiPasta Browser', language: 'pl-PL', onLine: true, clipboard: { writeText: () => Promise.resolve() } },
+        server ? thrower('location') : this.location(), server ? thrower('history') : this.history(), server ? thrower('navigator') : { userAgent: 'CappyPasta Browser', language: 'pl-PL', onLine: true, clipboard: { writeText: () => Promise.resolve() } },
         typeof Buffer !== 'undefined' ? Buffer : (KR.Buffer || undefined), { now: () => (this.loop.virtual ? this.loop.now : Date.now() - this.started) }, KR.FormData];
     }
     viteEnv() { const out = {}; const e = this.files['.env'] || ''; e.split('\n').forEach(l => { const m = l.match(/^\s*(VITE_\w+)\s*=\s*(.*)$/); if (m) out[m[1]] = m[2].replace(/^["']|["']$/g, ''); }); return out; }
@@ -375,7 +375,7 @@
       if (server && this._gNode) return this._gNode; if (!server && this._gWin) return this._gWin;
       const g = { console: this.console, setTimeout: (f, m, ...a) => this.loop.add(f, m, a, false), clearTimeout: i => this.loop.clear(i), setInterval: (f, m, ...a) => this.loop.add(f, m, a, true), clearInterval: i => this.loop.clear(i), fetch: (u, i) => this.fetch(u, i, server), Response, Request, Headers, JSON, Math, Date, Promise, Array, Object, String, Number, Boolean, Map, Set, Symbol, Error, TypeError, RangeError, parseInt, parseFloat, isNaN, URL, URLSearchParams, structuredClone: typeof structuredClone !== 'undefined' ? structuredClone : (v => JSON.parse(JSON.stringify(v))) };
       if (server) { g.process = this.process(); this._gNode = g; }
-      else { g.document = this.document; g.localStorage = this.storage('local'); g.sessionStorage = this.storage('session'); g.location = this.location(); g.history = this.history(); g.innerWidth = 1024; g.innerHeight = 768; g.addEventListener = (t, f) => { (this._winL[t] = this._winL[t] || []).push(f); }; g.removeEventListener = (t, f) => { if (this._winL[t]) this._winL[t] = this._winL[t].filter(x => x !== f); }; g.dispatchEvent = ev => { (this._winL[ev.type] || []).forEach(f => this.guard(() => f(ev), 'event')); return true; }; g.alert = m => this.dialog('alert', m); g.confirm = m => this.dialog('confirm', m); g.prompt = (m, d) => this.dialog('prompt', m, d); g.scrollTo = () => { }; g.matchMedia = q => ({ matches: false, media: q, addEventListener() { }, removeEventListener() { } }); g.getComputedStyle = el => el.style; g.requestAnimationFrame = f => this.loop.add(() => f(this.loop.now), 16, [], false); g.cancelAnimationFrame = i => this.loop.clear(i); g.navigator = { userAgent: 'KapiPasta Browser', language: 'pl-PL', onLine: true }; g.window = g; g.self = g; g.globalThis = g; this._gWin = g; }
+      else { g.document = this.document; g.localStorage = this.storage('local'); g.sessionStorage = this.storage('session'); g.location = this.location(); g.history = this.history(); g.innerWidth = 1024; g.innerHeight = 768; g.addEventListener = (t, f) => { (this._winL[t] = this._winL[t] || []).push(f); }; g.removeEventListener = (t, f) => { if (this._winL[t]) this._winL[t] = this._winL[t].filter(x => x !== f); }; g.dispatchEvent = ev => { (this._winL[ev.type] || []).forEach(f => this.guard(() => f(ev), 'event')); return true; }; g.alert = m => this.dialog('alert', m); g.confirm = m => this.dialog('confirm', m); g.prompt = (m, d) => this.dialog('prompt', m, d); g.scrollTo = () => { }; g.matchMedia = q => ({ matches: false, media: q, addEventListener() { }, removeEventListener() { } }); g.getComputedStyle = el => el.style; g.requestAnimationFrame = f => this.loop.add(() => f(this.loop.now), 16, [], false); g.cancelAnimationFrame = i => this.loop.clear(i); g.navigator = { userAgent: 'CappyPasta Browser', language: 'pl-PL', onLine: true }; g.window = g; g.self = g; g.globalThis = g; this._gWin = g; }
       g.global = g; g.globalThis = g;
       return g;
     }

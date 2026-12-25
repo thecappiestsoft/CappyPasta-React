@@ -1,4 +1,4 @@
-/* ===== KapiReact: console formatting like Node.js (util.inspect / util.format) ===== */
+/* ===== CappyReact: console formatting like Node.js (util.inspect / util.format) ===== */
 (function (G) {
   'use strict';
   const KR = G.KR = G.KR || {};

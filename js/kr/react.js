@@ -1,4 +1,4 @@
-/* ===== KapiReact: a small React 18 compatible runtime =====
+/* ===== CappyReact: a small React 18 compatible runtime =====
    createElement / JSX, function & class components, hooks (useState, useReducer, useEffect, useLayoutEffect,
    useContext, useMemo, useCallback, useRef, useId, useImperativeHandle), Context, memo, forwardRef, Fragment, portals,
    keyed reconciliation, batched updates, controlled inputs, React-like warnings and errors.
@@ -59,7 +59,7 @@
     const forwardRef = render => ({ $$typeof: FWD, render });
     const createRef = () => ({ current: null });
     const createPortal = (children, container, key) => ({ $$typeof: PORTAL, children, container, key: key === undefined ? null : String(key) });
-    const lazy = () => { throw new Error('React.lazy is not supported in KapiReact'); };
+    const lazy = () => { throw new Error('React.lazy is not supported in CappyReact'); };
 
     /* ---------- fibers ---------- */
     let rendering = null, hookIdx = 0;
@@ -342,7 +342,7 @@
     const useTransition = () => [false, fn => fn()];
     const useDeferredValue = v => v;
     function useSyncExternalStore(subscribe, getSnapshot) { const [, force] = useState(0); const v = getSnapshot(); useEffect(() => subscribe(() => force(x => x + 1)), [subscribe]); return v; }
-    function use(x) { if (x && x.$$typeof === CONS) return useContext(x); throw new Error('use() with promises is not supported in KapiReact – use useEffect + useState.'); }
+    function use(x) { if (x && x.$$typeof === CONS) return useContext(x); throw new Error('use() with promises is not supported in CappyReact – use useEffect + useState.'); }
 
     /* ---------- scheduling & commit ---------- */
     function markDirty(f) { f.dirty = true; dirty.add(f); schedule(); }

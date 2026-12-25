@@ -31,7 +31,7 @@ app.listen(3000, () => console.log('Serwer: http://localhost:3000'));</pre>
 <li>Express sprawdza trasy <b>po kolei</b> – pierwsza pasująca obsługuje żądanie; gdy nic nie pasuje, odpowiada 404 <code>Cannot GET /ścieżka</code>,</li>
 <li>parametry i zapytania są zawsze <b>tekstem</b> – liczby zamieniaj przez <code>Number(...)</code>,</li>
 <li><code>express.static('public')</code> serwuje pliki statyczne (HTML, CSS, obrazki, zbudowaną aplikację React).</li></ul>
-<p>W KapiPaście serwer działa w przeglądarce, a żądania wysyłasz w panelu <b>Postman</b> obok kodu.</p>`,
+<p>W CappyPaście serwer działa w przeglądarce, a żądania wysyłasz w panelu <b>Postman</b> obok kodu.</p>`,
       `<p><b>Express</b> is the most popular server framework for Node.js. A server is a set of <b>routes</b>: an HTTP method + a path + a handler function:</p>
 <pre>const express = require('express');
 const app = express();
@@ -55,7 +55,7 @@ app.listen(3000, () => console.log('Server: http://localhost:3000'));</pre>
 <li>Express checks routes <b>in order</b> – the first match handles the request; when nothing matches, it answers 404 <code>Cannot GET /path</code>,</li>
 <li>params and queries are always <b>strings</b> – convert numbers with <code>Number(...)</code>,</li>
 <li><code>express.static('public')</code> serves static files (HTML, CSS, images, a built React app).</li></ul>
-<p>In KapiPasta the server runs in the browser, and you send requests in the <b>Postman</b> panel next to the code.</p>`),
+<p>In CappyPasta the server runs in the browser, and you send requests in the <b>Postman</b> panel next to the code.</p>`),
       ex: [
         EX(c`const express = require('express');
 const app = express();
@@ -417,7 +417,7 @@ module.exports = router;
     },
     {
       id: 'postman', title: T('Testowanie API w Postmanie', 'Testing APIs in Postman'),
-      theory: T(`<p><b>Postman</b> to narzędzie do wysyłania żądań HTTP i testowania API bez pisania frontendu. W KapiPaście panel Postmana jest wbudowany obok kodu serwera.</p>
+      theory: T(`<p><b>Postman</b> to narzędzie do wysyłania żądań HTTP i testowania API bez pisania frontendu. W CappyPaście panel Postmana jest wbudowany obok kodu serwera.</p>
 <ul><li><b>żądanie</b>: metoda (GET, POST…), adres URL, zakładka <b>Params</b> (zapytanie <code>?a=1</code>), <b>Headers</b> (np. <code>Authorization: Bearer …</code>), <b>Body</b> → <code>raw</code> → <code>JSON</code> (Postman sam doda <code>Content-Type: application/json</code>),</li>
 <li><b>odpowiedź</b>: status, czas, rozmiar, nagłówki i treść (widok Pretty / Raw),</li>
 <li><b>kolekcje</b> – zapisane, pogrupowane żądania (np. „KapiAPI – posty”) do ponownego użycia i udostępnienia zespołowi,</li>
@@ -425,7 +425,7 @@ module.exports = router;
 <li><b>testy</b> (zakładka Scripts → Post-response) w JavaScripcie: <code>pm.test('status 201', () =&gt; pm.response.to.have.status(201));</code> – uruchamiane dla całej kolekcji przez <i>Collection Runner</i>,</li>
 <li>ciasteczka sesji Postman zapamiętuje jak przeglądarka – po zalogowaniu kolejne żądania wysyłają cookie.</li></ul>
 <p>Ten sam test z wiersza poleceń: <code>curl -X POST http://localhost:3000/api/posts -H "Content-Type: application/json" -d "{\\"title\\":\\"Hej\\"}"</code>.</p>`,
-      `<p><b>Postman</b> is a tool for sending HTTP requests and testing APIs without writing a frontend. In KapiPasta the Postman panel is built in next to the server code.</p>
+      `<p><b>Postman</b> is a tool for sending HTTP requests and testing APIs without writing a frontend. In CappyPasta the Postman panel is built in next to the server code.</p>
 <ul><li><b>a request</b>: the method (GET, POST…), the URL, the <b>Params</b> tab (the <code>?a=1</code> query), <b>Headers</b> (e.g. <code>Authorization: Bearer …</code>), <b>Body</b> → <code>raw</code> → <code>JSON</code> (Postman adds <code>Content-Type: application/json</code> itself),</li>
 <li><b>the response</b>: status, time, size, headers and body (Pretty / Raw view),</li>
 <li><b>collections</b> – saved, grouped requests (e.g. “KapiAPI – posts”) for reuse and sharing with the team,</li>

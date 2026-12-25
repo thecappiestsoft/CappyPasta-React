@@ -1,4 +1,4 @@
-/* ===== KapiReact: MongoDB in memory =====
+/* ===== CappyReact: MongoDB in memory =====
    - 'mongodb' (native driver): MongoClient, db().collection().insertOne/find/updateOne/…
    - 'mongoose': connect, Schema (types, required, min/max, enum, match, unique, default, trim…), model, documents,
      queries (sort/limit/skip/select/populate/lean), update operators, validation & cast errors like the real ones.

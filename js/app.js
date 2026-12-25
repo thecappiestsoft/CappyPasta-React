@@ -1,4 +1,4 @@
-/* ================= KapiPasta - React ================= */
+/* ================= CappyPasta - React ================= */
 const LS = 'rekapi-v1', LST = 'rekapi-teacher-v1';
 const DEF = { onboarded: false, name: '', cls: '', stage: 1, theme: 'mage', ide: 'vscode', mode: null, lang: 'pl', sound: true, unlockedCh: [], grades: null,
   xp: 0, done: {}, stars: {}, badges: {}, streak: { last: '', n: 0 }, today: { d: '', xp: 0 }, combo: 0, bestCombo: 0, codeRuns: 0, sbRuns: 0, drafts: {}, proofs: {}, time: {}, away: {}, appMs: 0, clip: {}, clipA: { c: 0, p: 0 }, rc: {}, rcA: 0, leaves: 0, leaveMs: 0, created: 0, lastSeen: 0 };
@@ -337,8 +337,8 @@ function filesBlock(key, files, o = {}) {
 }
 function fileTabs(key, files, cur) { return `<div class="ftabs">${Object.keys(files).map(f => `<button class="ftab ${f === cur ? 'on' : ''}" data-act="ftab" data-a="${key}|${esc(f)}">${fileIco(f)} ${esc(f)}</button>`).join('')}</div>`; }
 
-/* ===== running code (KapiReact) ===== */
-const BASEDIR = 'C:\\KapiPasta';
+/* ===== running code (CappyReact) ===== */
+const BASEDIR = 'C:\\CappyPasta';
 const RUNS = {};          // key -> { sess, kind, out[] }
 const modeOf = kind => ({ react: 'react', ts: 'react', full: 'full', next: 'next', api: 'node', tsnode: 'node' }[kind] || 'node');
 const defName = kind => ({ react: 'App.jsx', full: 'App.jsx', api: 'server.js', next: 'app/page.jsx', ts: 'App.tsx', tsnode: 'index.ts' }[kind] || 'index.js');
@@ -373,7 +373,7 @@ async function startRun(key, kind, files, o = {}) {
     }
   }
   const sess = KR.session(opts); rec.sess = sess;
-  sess.onRoute = u => { const ub = document.getElementById('url-' + key); if (ub) ub.value = u.pathname + u.search; const tt = document.getElementById('ptitle-' + key); if (tt) tt.textContent = sess.nextTitle || 'KapiPasta'; };
+  sess.onRoute = u => { const ub = document.getElementById('url-' + key); if (ub) ub.value = u.pathname + u.search; const tt = document.getElementById('ptitle-' + key); if (tt) tt.textContent = sess.nextTitle || 'CappyPasta'; };
   if (mode !== 'node') { const doc = opts.container && opts.container.ownerDocument; if (doc) sess.styles = new Proxy([], { set(t, k, v) { t[k] = v; if (v && v.css !== undefined) { const st = doc.createElement('style'); st.textContent = v.css; doc.head.appendChild(st); } return true; } }); }
   paint();
   try { await sess.start(); } catch (e) { sess.uncaught(e, 'main'); }
@@ -498,20 +498,20 @@ function modeBtn() { return `<button class="tb-btn" data-act="mode" title="${S.m
 function langSeg() { return `<div class="seg" role="group" aria-label="language"><button class="${S.lang === 'pl' ? 'on' : ''}" data-act="lang" data-a="pl">PL</button><button class="${S.lang === 'en' ? 'on' : ''}" data-act="lang" data-a="en">EN</button></div>`; }
 function frame(inner) {
   const C = course();
-  const proj = V.view === 'lesson' ? chName(C[V.ci]) : 'KapiPasta';
+  const proj = V.view === 'lesson' ? chName(C[V.ci]) : 'CappyPasta';
   const ob = S.onboarded;
   const menu = (S.ide === 'vs' ? tr('vsMenu') : tr('vscMenu')).map(m => `<span>${m}</span>`).join('');
   const navBtns = ob ? `<button class="tb-btn ${V.view === 'sandbox' ? 'on' : ''}" data-act="go" data-a="sandbox" title="${tr('sandbox')}">🏖️</button><button class="tb-btn ${V.view === 'profile' ? 'on' : ''}" data-act="go" data-a="profile" title="${tr('profile')}">🏅</button><button class="tb-btn" data-act="progress" title="${tr('progress')}">💾</button><button class="tb-btn ${V.view === 'teacher' ? 'on' : ''}" data-act="go" data-a="teacher" title="${tr('teacher')}">🧑‍🏫</button>` : '';
   const titlebar = `<header class="titlebar">
  <button class="tb-btn menu-btn" data-act="drawer" aria-label="menu">☰</button>
- <button class="tb-logo" data-act="go" data-a="welcome"><span class="lg">${LOGO_SVG}</span><span class="tb-name">KapiPasta - React</span></button>
+ <button class="tb-logo" data-act="go" data-a="welcome"><span class="lg">${LOGO_SVG}</span><span class="tb-name">CappyPasta - React</span></button>
  <nav class="menubar desk-only">${menu}</nav>
  ${S.ide === 'vs' ? `<span class="vs-search desk-only">🔍 ${S.lang === 'pl' ? 'Wyszukaj' : 'Search'} (Ctrl+Q)</span><span class="tb-proj desk-only">${esc(proj)}</span>` : `<span class="vsc-cmd desk-only">🔍 ${esc(proj)}</span>`}
  <span class="tb-sp"></span>
  ${langSeg()}${modeBtn()}
  ${ob ? `<button class="tb-btn" data-act="settings" title="${tr('settings')}">⚙️</button>` : ''}
 </header>`;
-  const vsTool = S.ide === 'vs' && ob ? `<div class="vstool"><span class="vt-g desk-only">◀ ▶</span><span class="vt-sep desk-only"></span><span class="vt-dd desk-only">Debug ▾</span><span class="vt-dd desk-only">Node.js ▾</span><button class="vt-run" data-act="runcur">▶ KapiPasta</button><span class="vt-sep"></span>${navBtns}<span class="tb-sp"></span><button class="tb-btn" data-act="go" data-a="welcome" title="Home">🏠</button></div>` : '';
+  const vsTool = S.ide === 'vs' && ob ? `<div class="vstool"><span class="vt-g desk-only">◀ ▶</span><span class="vt-sep desk-only"></span><span class="vt-dd desk-only">Debug ▾</span><span class="vt-dd desk-only">Node.js ▾</span><button class="vt-run" data-act="runcur">▶ CappyPasta</button><span class="vt-sep"></span>${navBtns}<span class="tb-sp"></span><button class="tb-btn" data-act="go" data-a="welcome" title="Home">🏠</button></div>` : '';
   const tree = ob ? `<aside class="project ${V.drawer ? 'show' : ''}" id="proj">${treeHtml()}</aside>` : '';
   const kapi = ob ? `<aside class="kapi-panel"><div class="pane-title"><span><i class="cpy"></i> Kapi Assistant</span></div><div class="kp-body" id="kp">${kapiInner()}</div></aside>` : '';
   const main = `<div class="main-col">${ob ? tabsHtml() : ''}<div class="editor-scroll">${inner}</div></div>`;
@@ -558,8 +558,8 @@ function treeHtml() {
   const C = course();
   const title = S.ide === 'vs' ? tr('solExp') : tr('explorer');
   let h = `<div class="pane-title"><span>${title}</span><span class="chip">${tr('st' + S.stage)}</span></div><ul class="tree">`;
-  if (S.ide === 'vs') h += `<li class="open"><div data-act="go" data-a="welcome"><span class="tw">▶</span><span class="sln">⧉</span> <span class="nm"><b>${S.lang === 'pl' ? 'Rozwiązanie' : 'Solution'} 'KapiPasta'</b> <span class="muted">(${C.length})</span></span></div><ul>`;
-  else h += `<li class="open"><div data-act="go" data-a="welcome"><span class="tw">▶</span><span class="nm"><b>KAPIPASTA-REACT</b></span></div><ul>`;
+  if (S.ide === 'vs') h += `<li class="open"><div data-act="go" data-a="welcome"><span class="tw">▶</span><span class="sln">⧉</span> <span class="nm"><b>${S.lang === 'pl' ? 'Rozwiązanie' : 'Solution'} 'CappyPasta'</b> <span class="muted">(${C.length})</span></span></div><ul>`;
+  else h += `<li class="open"><div data-act="go" data-a="welcome"><span class="tw">▶</span><span class="nm"><b>CAPPYPASTA-REACT</b></span></div><ul>`;
   C.forEach((ch, ci) => {
     const p = chapProg(ch), ul = unlocked(ci), open = V.open[ch.id];
     h += `<li class="${open ? 'open' : ''} ${ul ? '' : 'lock'}"><div data-act="${ul ? 'fold' : 'locked'}" data-a="${ch.id}"><span class="tw">▶</span>${ul ? ch.icon[S.theme] : '🔒'} <span class="nm">${String(ci + 1).padStart(2, '0')}_${esc(chName(ch))}</span>${chapStars(ch) ? chapGradeHtml(ch) : `<span class="pct">${Math.round(p.p * 100)}%</span>`}</div>`;
@@ -1032,7 +1032,7 @@ async function saveFile(filename, data, mime = 'text/plain') {
 function fileName() { return `kapipasta-react-${(S.name || 'uczen').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w-]+/g, '_')}${S.cls ? '-' + S.cls.replace(/[^\w-]+/g, '') : ''}-${todayStr()}.txt`; }
 async function progressModal() {
   const code = await encodeProgress(payload());
-  const fileTxt = `# KapiPasta - React – ${S.lang === 'en' ? 'student progress (encoded file, do not edit)' : 'postęp ucznia (plik zakodowany, nie edytuj)'}\n# ${S.name}${S.cls ? ' / ' + S.cls : ''} · ${new Date().toLocaleString()}\n${code.match(/.{1,76}/g).join('\n')}\n`;
+  const fileTxt = `# CappyPasta - React – ${S.lang === 'en' ? 'student progress (encoded file, do not edit)' : 'postęp ucznia (plik zakodowany, nie edytuj)'}\n# ${S.name}${S.cls ? ' / ' + S.cls : ''} · ${new Date().toLocaleString()}\n${code.match(/.{1,76}/g).join('\n')}\n`;
   window._PF = fileTxt;
   modal(`<div class="mh">💾 ${tr('progress')}<button class="btn sm ghost" data-act="close">✕</button></div><div class="mb">
 <h3>📤 ${tr('expTitle')}</h3><p class="muted">${tr('expDesc')}</p><p class="muted" style="font-size:12px">ℹ️ ${tr('awayInfo')}</p>

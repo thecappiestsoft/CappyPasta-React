@@ -1,4 +1,4 @@
-/* ===== KapiReact: simulated npm packages =====
+/* ===== CappyReact: simulated npm packages =====
    react, react-dom, express (+ Router, json, urlencoded, static), cors, cookie-parser, express-session,
    bcrypt / bcryptjs, jsonwebtoken, dotenv, uuid, axios + a public mock API: https://api.kapipasta.pl          */
 (function (G) {

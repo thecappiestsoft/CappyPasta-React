@@ -1,6 +1,6 @@
 const UI = {
 pl: {
-  app: 'KapiPasta - React', tagline: 'Naucz się Reacta z kapibarą Kapi',
+  app: 'CappyPasta - React', tagline: 'Naucz się Reacta z kapibarą Kapi',
   hello: 'Cześć, {name}!', yourName: 'Jak masz na imię?', namePh: 'np. Ola', classPh: 'np. 4TP (opcjonalnie)', yourClass: 'Klasa',
   intro: 'Jestem Kapi <i class=cpy></i> i razem przejdziemy przez nowoczesny JavaScript, Reacta i cały stos MERN – od <code>map</code> i <code>async/await</code>, przez komponenty i hooki, po Express, MongoDB, Next.js i CMS. Zdobywaj XP, odznaki i poziomy!',
   chooseStage: 'Wybierz etap nauki', chooseTheme: 'Wybierz klimat przygody', chooseIde: 'Wybierz wygląd IDE', start: 'Zaczynamy! 🚀', teacherLink: '🧑‍🏫 Jestem nauczycielem',
@@ -16,7 +16,7 @@ pl: {
   why: 'Dlaczego?', showAns: 'Pokaż odpowiedź', showSol: 'Pokaż rozwiązanie', hint: '💡 Podpowiedź', solution: 'Rozwiązanie', fixIs: 'Poprawka:',
   compTalks: '🛠️ Błąd składni (kod się nie uruchomi):', exTalks: '💥 Program zatrzymał się z błędem:', tsTalks: '🔷 TypeScript (tsc) zgłasza błąd:', reactTalks: '⚛️ React zgłasza błąd:', warnTalks: '⚠️ React wypisuje ostrzeżenie w konsoli:', logicBug: '😕 Kod działa, ale robi coś innego, niż powinien.', prints: 'Wypisuje:', shows: 'Wyświetla:', clickLine: 'Kliknij linię z błędem 👇',
   run: '▶ Uruchom', reset: '↺ Od nowa', outTitle: 'Konsola', running: 'działa', finished: 'zakończono', stopped: 'zatrzymano', listening: 'nasłuchuje',
-  rtReady: 'Node 22 · React 19', rtNote: 'KapiReact – Node, React, Express i MongoDB symulowane w przeglądarce', devConsole: 'Konsola (DevTools)', sc_preview: 'Podgląd działa na żywo – kliknij ▶ Uruchom nad kodem.',
+  rtReady: 'Node 22 · React 19', rtNote: 'CappyReact – Node, React, Express i MongoDB symulowane w przeglądarce', devConsole: 'Konsola (DevTools)', sc_preview: 'Podgląd działa na żywo – kliknij ▶ Uruchom nad kodem.',
   test: 'Test {i}', testOk: 'zaliczony', input: 'Wejście', expected: 'Oczekiwano', got: 'Otrzymano', allOk: 'Wszystkie testy zaliczone!', noOut: '(brak wyniku)', checkFail: 'Sprawdzenie nie przeszło:',
   lineN: 'Linia {n}', timeout: 'Program działa za długo – może pętla nieskończona?', tsFail: 'Kompilacja TypeScript NIEUDANA',
   done: 'Ukończono!', doneSub: 'Zdobyte XP: {xp}', nextLesson: 'Następna lekcja →', backMap: 'Wróć do mapy', again: 'Powtórz',
@@ -26,7 +26,7 @@ pl: {
   badges: 'Odznaki', stats: 'Statystyki', tasksDone: 'Zadania', accuracy: 'Za 1. razem', bestCombo: 'Najlepsza seria', codeRuns: 'Uruchomienia kodu',
   expTitle: 'Zapisz postęp', expDesc: 'Twój postęp zostanie zapisany w zakodowanym pliku. Wyślij go nauczycielowi albo wczytaj na innym urządzeniu.',
   dlFile: '💾 Pobierz plik', copyCode: '📋 Kopiuj kod', copied: 'Skopiowano!', saved: 'Zapisano plik', dlNo: 'Pobieranie plików nie działa w tym widoku – skopiuj kod i wyślij go nauczycielowi.',
-  impTitle: 'Wczytaj postęp', impDesc: 'Wybierz plik postępu albo wklej kod.', pickFile: '📂 Wybierz plik', pasteCode: 'Wklej kod postępu…', load: 'Wczytaj', badCode: 'To nie jest poprawny plik postępu KapiPasta - React albo został zmieniony.',
+  impTitle: 'Wczytaj postęp', impDesc: 'Wybierz plik postępu albo wklej kod.', pickFile: '📂 Wybierz plik', pasteCode: 'Wklej kod postępu…', load: 'Wczytaj', badCode: 'To nie jest poprawny plik postępu CappyPasta - React albo został zmieniony.',
   impQ: 'Wczytać postęp „{name}” ({xp} XP)? Obecny postęp na tym urządzeniu zostanie zastąpiony.', impOk: 'Postęp wczytany!',
   tPinSet: 'Ustal PIN nauczyciela (min. 6 cyfr)', tPinWait: 'Za dużo prób. Spróbuj ponownie za {s} s.', tIntegrity: 'Wiarygodność postępu', timeSpent: 'Czas', perfectTip: 'Bezbłędnie! Wszystkie zadania za pierwszym razem', chapGradeTip: 'Ocena działu: {g} · zadania {d}/{n} ({p}%)', chapGrades: 'Oceny z działów',
   tGrades: 'Progi ocen', tGradesD: 'Najmniejszy procent zrobionych zadań działu potrzebny na ocenę. Po zapisaniu progi trafiają do kodu i linku odblokowania (sekcja niżej) – uczniowie, którzy wpiszą ten kod, widzą Twoją skalę. Bez kodu obowiązuje skala domyślna.', tGradesReset: 'Domyślne', tGrade: 'Ocena', tGradesBad: 'Progi muszą rosnąć: 2 < 3 < 4 < 5 < 6',
@@ -58,7 +58,7 @@ pl: {
   hint_Error: 'Przeczytaj komunikat błędu – zwykle mówi dokładnie, co jest nie tak.'
 },
 en: {
-  app: 'KapiPasta - React', tagline: 'Learn React with Kapi the capybara',
+  app: 'CappyPasta - React', tagline: 'Learn React with Kapi the capybara',
   hello: 'Hi, {name}!', yourName: "What's your name?", namePh: 'e.g. Alex', classPh: 'e.g. 12B (optional)', yourClass: 'Class',
   intro: "I'm Kapi <i class=cpy></i> and together we'll go through modern JavaScript, React and the whole MERN stack – from <code>map</code> and <code>async/await</code>, through components and hooks, to Express, MongoDB, Next.js and a CMS. Earn XP, badges and levels!",
   chooseStage: 'Choose your stage', chooseTheme: 'Choose your adventure', chooseIde: 'Choose your IDE look', start: "Let's go! 🚀", teacherLink: "🧑‍🏫 I'm a teacher",
@@ -74,7 +74,7 @@ en: {
   why: 'Why?', showAns: 'Show answer', showSol: 'Show solution', hint: '💡 Hint', solution: 'Solution', fixIs: 'Fix:',
   compTalks: "🛠️ Syntax error (the code won't run):", exTalks: '💥 The program stopped with an error:', tsTalks: '🔷 TypeScript (tsc) reports an error:', reactTalks: '⚛️ React reports an error:', warnTalks: '⚠️ React prints a warning in the console:', logicBug: '😕 The code runs, but it does something different than it should.', prints: 'It prints:', shows: 'It shows:', clickLine: 'Click the buggy line 👇',
   run: '▶ Run', reset: '↺ Reset', outTitle: 'Console', running: 'running', finished: 'finished', stopped: 'stopped', listening: 'listening',
-  rtReady: 'Node 22 · React 19', rtNote: 'KapiReact – Node, React, Express and MongoDB simulated in your browser', devConsole: 'Console (DevTools)', sc_preview: 'The preview is live – press ▶ Run above the code.',
+  rtReady: 'Node 22 · React 19', rtNote: 'CappyReact – Node, React, Express and MongoDB simulated in your browser', devConsole: 'Console (DevTools)', sc_preview: 'The preview is live – press ▶ Run above the code.',
   test: 'Test {i}', testOk: 'passed', input: 'Input', expected: 'Expected', got: 'Got', allOk: 'All tests passed!', noOut: '(no output)', checkFail: 'Check failed:',
   lineN: 'Line {n}', timeout: 'The program runs too long – maybe an infinite loop?', tsFail: 'TypeScript build FAILED',
   done: 'Completed!', doneSub: 'XP earned: {xp}', nextLesson: 'Next lesson →', backMap: 'Back to map', again: 'Repeat',
@@ -84,7 +84,7 @@ en: {
   badges: 'Badges', stats: 'Stats', tasksDone: 'Tasks', accuracy: 'First try', bestCombo: 'Best streak', codeRuns: 'Code runs',
   expTitle: 'Save progress', expDesc: 'Your progress will be saved in an encoded file. Send it to your teacher or load it on another device.',
   dlFile: '💾 Download file', copyCode: '📋 Copy code', copied: 'Copied!', saved: 'File saved', dlNo: "File downloads don't work in this view – copy the code and send it to your teacher.",
-  impTitle: 'Load progress', impDesc: 'Choose a progress file or paste a code.', pickFile: '📂 Choose file', pasteCode: 'Paste progress code…', load: 'Load', badCode: 'This is not a valid KapiPasta - React progress file, or it has been modified.',
+  impTitle: 'Load progress', impDesc: 'Choose a progress file or paste a code.', pickFile: '📂 Choose file', pasteCode: 'Paste progress code…', load: 'Load', badCode: 'This is not a valid CappyPasta - React progress file, or it has been modified.',
   impQ: 'Load progress of “{name}” ({xp} XP)? Current progress on this device will be replaced.', impOk: 'Progress loaded!',
   tPinSet: 'Set a teacher PIN (at least 6 digits)', tPinWait: 'Too many attempts. Try again in {s} s.', tIntegrity: 'Progress integrity', timeSpent: 'Time', perfectTip: 'Flawless! Every task right at the first try', chapGradeTip: 'Chapter grade: {g} · tasks {d}/{n} ({p}%)', chapGrades: 'Chapter grades',
   tGrades: 'Grade thresholds', tGradesD: 'The lowest share of a chapter’s tasks needed for each grade. After saving, the thresholds go into the unlock code and link (section below) – students who enter that code see your scale. Without a code the default scale applies.', tGradesReset: 'Default', tGrade: 'Grade', tGradesBad: 'Thresholds must increase: 2 < 3 < 4 < 5 < 6',

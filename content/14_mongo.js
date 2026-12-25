@@ -30,7 +30,7 @@ await User.deleteOne({ email: 'kapi@kapipasta.pl' });</pre>
 <li>niespełniona walidacja → <code>ValidationError</code>; zły format id → <code>CastError</code>; powtórzona wartość <code>unique</code> → błąd <code>E11000 duplicate key</code>,</li>
 <li>relacje: pole <code>author: { type: Schema.Types.ObjectId, ref: 'User' }</code> i <code>.populate('author')</code>,</li>
 <li><code>.lean()</code> zwraca zwykłe obiekty (szybciej, bez metod Mongoose).</li></ul>
-<p>Podgląd danych w KapiPaście: panel <b>MongoDB Compass</b> pod konsolą.</p>`,
+<p>Podgląd danych w CappyPaście: panel <b>MongoDB Compass</b> pod konsolą.</p>`,
       `<p><b>MongoDB</b> is a NoSQL document database: instead of tables it has <b>collections</b>, and instead of rows – <b>documents</b> similar to JSON objects. Every document has a unique <code>_id</code> of type <code>ObjectId</code>. <b>Mongoose</b> adds schemas, validation and handy models:</p>
 <pre>const mongoose = require('mongoose');
 const userSchema = new mongoose.Schema({
@@ -51,7 +51,7 @@ await User.deleteOne({ email: 'kapi@kapipasta.pl' });</pre>
 <li>failed validation → <code>ValidationError</code>; a bad id format → <code>CastError</code>; a repeated <code>unique</code> value → an <code>E11000 duplicate key</code> error,</li>
 <li>relations: a field <code>author: { type: Schema.Types.ObjectId, ref: 'User' }</code> and <code>.populate('author')</code>,</li>
 <li><code>.lean()</code> returns plain objects (faster, no Mongoose methods).</li></ul>
-<p>Data preview in KapiPasta: the <b>MongoDB Compass</b> panel below the console.</p>`),
+<p>Data preview in CappyPasta: the <b>MongoDB Compass</b> panel below the console.</p>`),
       ex: [
         EX(c`const mongoose = require('mongoose');
 
@@ -336,7 +336,7 @@ async function add(title) {
 <li>obsłuż trzy stany: ładowanie, błąd (np. <code>!r.ok</code>) i dane,</li>
 <li>w trybie deweloperskim zamiast CORS można użyć <b>proxy</b> Vite (<code>server.proxy: { '/api': 'http://localhost:3000' }</code>), a w produkcji Express może serwować zbudowany frontend (<code>express.static('dist')</code>),</li>
 <li>adres API trzymaj w zmiennej, np. <code>import.meta.env.VITE_API_URL</code> (w Vite tylko zmienne z prefiksem <code>VITE_</code> trafiają do przeglądarki – i są publiczne!).</li></ul>
-<p>W KapiPaście zadania full stack mają oba pliki: <code>server.js</code> (uruchamiany pierwszy) i <code>App.jsx</code>.</p>`,
+<p>W CappyPaście zadania full stack mają oba pliki: <code>server.js</code> (uruchamiany pierwszy) i <code>App.jsx</code>.</p>`,
       `<p>In a full-stack app the React frontend (e.g. Vite, port 5173) talks via <code>fetch</code> to an Express API (port 3000), which stores the data in MongoDB:</p>
 <pre>// server.js
 app.use(cors({ origin: 'http://localhost:5173' }));
@@ -355,7 +355,7 @@ async function add(title) {
 <li>handle three states: loading, error (e.g. <code>!r.ok</code>) and data,</li>
 <li>in development you can use a Vite <b>proxy</b> instead of CORS (<code>server.proxy: { '/api': 'http://localhost:3000' }</code>), and in production Express can serve the built frontend (<code>express.static('dist')</code>),</li>
 <li>keep the API address in a variable, e.g. <code>import.meta.env.VITE_API_URL</code> (in Vite only variables prefixed with <code>VITE_</code> reach the browser – and they are public!).</li></ul>
-<p>In KapiPasta full-stack tasks have both files: <code>server.js</code> (started first) and <code>App.jsx</code>.</p>`),
+<p>In CappyPasta full-stack tasks have both files: <code>server.js</code> (started first) and <code>App.jsx</code>.</p>`),
       ex: [
         EX({ 'server.js': c`const express = require('express');
 const cors = require('cors');

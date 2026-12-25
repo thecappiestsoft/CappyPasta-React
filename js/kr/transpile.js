@@ -1,4 +1,4 @@
-/* ===== KapiReact: transpiler =====
+/* ===== CappyReact: transpiler =====
    JS/JSX/TS -> plain JS that runs inside a module wrapper (see js/kr/run.js):
    - JSX -> __h(type, props, ...children)          (automatic runtime: no `import React` needed)
    - import/export -> require()/exports (live bindings via getters)

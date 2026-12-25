@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-/* Build & verify KapiPasta - React course content.
+/* Build & verify CappyPasta - React course content.
    Reads content/*.js (bilingual: T('polski', 'English') and «polski|English»), RUNS every example, quiz, fill-in,
-   bug and solution with the same engine the browser uses (KapiReact: js/kr/*), and writes js/data/course.js.
+   bug and solution with the same engine the browser uses (CappyReact: js/kr/*), and writes js/data/course.js.
    Extra safety net: console examples/quizzes in plain JavaScript are also run with the REAL Node.js and compared,
-   and every console.log value is formatted by both KapiReact and util.inspect and compared.
+   and every console.log value is formatted by both CappyReact and util.inspect and compared.
    Usage:  node tools/build.js          # verify + build
            node tools/build.js --check  # verify only (exit 1 on problems)
            node tools/build.js --only=fp,js  # verify only these chapters (faster while writing)          */
@@ -103,7 +103,7 @@ function nodeCompare(w, code, simOut) {
   if (!PURE(code)) return;
   const r = realNode(code); if (!r) return;
   if (r.code !== 0) return; // errors are compared elsewhere (message formats differ on purpose)
-  if (norm(r.out) !== norm(simOut)) P(w, `real Node prints something else:\n${norm(r.out)}\n--- KapiReact ---\n${norm(simOut)}`);
+  if (norm(r.out) !== norm(simOut)) P(w, `real Node prints something else:\n${norm(r.out)}\n--- CappyReact ---\n${norm(simOut)}`);
 }
 
 /* ---------- verify ---------- */
