@@ -53,7 +53,22 @@ function resetScene(id) { const P = PLAYERS[id]; if (!P) return; clearInterval(P
 const $id = i => document.getElementById(i);
 
 /* scenes: say · cards · boxes · row · pipe · tree · flow · loop (event loop) · db · http · preview */
+// Część lekcji zapisuje sceny krócej: drzewo jako wiersze z „├ └”, kroki jako same napisy. Tu zamieniamy to na wspólny kształt.
+function normScene(sc, ex) {
+  if (sc.cap === undefined) sc.cap = '';
+  if (sc.s === 'tree' && !sc.root && sc.nodes) {
+    const st = [];
+    sc.nodes.forEach(line => {
+      const m = line.match(/^(\s*)([├└]?)\s*(.*)$/), d = m[2] ? m[1].length / 2 + 1 : 0, w = m[3].match(/^(\S+)\s*(.*)$/);
+      const n = [w[1], w[2] || null, []]; st[d] = n; if (d) st[d - 1][2].push(n); else sc.root = n;
+    });
+  }
+  if ((sc.s === 'http' && !sc.req || sc.s === 'pipe' && !sc.stages) && sc.steps) sc.s = 'flow';
+  if (sc.s === 'flow') sc.steps = sc.steps.map(x => (Array.isArray(x) ? x : [x, '']));
+  if (sc.s === 'db' && !sc.docs) { sc.name = sc.name || sc.cap; sc.docs = (ex.out || '').split('\n').filter(x => x.trim()).slice(0, 4); }
+}
 function renderScene(sc, ex) {
+  if (sc) normScene(sc, ex);
   if (!sc) return '';
   const L = t => tr(t);
   const outLines = (ex.out || '').split('\n').filter(x => x !== '');
