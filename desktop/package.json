@@ -1,7 +1,7 @@
 {
   "name": "cappypasta-react",
   "productName": "CappyPasta-React",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "React i cały stos MERN w przeglądarce: komponenty, Express, MongoDB, Next.js i TypeScript. 600 zadań pod INF.04. Za darmo, bez logowania.",
   "main": "main.js",
