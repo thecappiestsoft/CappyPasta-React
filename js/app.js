@@ -540,7 +540,7 @@ function frame(inner) {
   <button class="${V.view === 'teacher' ? 'on' : ''}" data-act="go" data-a="teacher" title="${tr('teacher')}">🧑‍🏫</button>
   <button data-act="settings" title="${tr('settings')}">⚙️</button>
  </nav>${tree}` : ''}${main}${kapi}</div>`;
-  return `<div id="ide">${titlebar}${vsTool}${ws}${statusHtml()}<footer><a href="https://cappysoft.pl" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${tr('footer')}</a></footer></div>`;
+  return `<div id="ide">${titlebar}${vsTool}${ws}${statusHtml()}<footer><a href="https://cappysoft.pl" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${tr('footer')}</a> <a class="cs-o" href="https://cappysoft.pl/2026/11/29/cappypasta-react/" target="_blank" rel="noopener"><span lang="pl">O aplikacji na CappySoft.pl</span><span lang="en">About this app on CappySoft.pl</span></a></footer></div>`;
 }
 function statusHtml() {
   const lv = levelOf(S.xp);
